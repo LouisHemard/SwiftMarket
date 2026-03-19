@@ -30,9 +30,7 @@ struct APIClient {
             guard let httpResponse = response as? HTTPURLResponse else { throw APIError.connectionFailed }
             
             if (200...299).contains(httpResponse.statusCode) {
-                // Si la requête est DELETE (204 No Content), on ne décode rien
                 if httpResponse.statusCode == 204 {
-                    // C'est un peu un hack pour le générique, on retourne un objet vide
                     return try decoder.decode(T.self, from: "{}".data(using: .utf8)!)
                 }
                 return try decoder.decode(T.self, from: data)
@@ -50,7 +48,6 @@ struct APIClient {
         catch { throw APIError.connectionFailed }
     }
 
-    // --- Endpoints ---
     func createUser(_ body: CreateUserRequest) async throws -> UserResponse { try await post("/users", body: body) }
     func getUsers() async throws -> [UserResponse] { try await get("/users") }
     func getUser(id: UUID) async throws -> UserResponse { try await get("/users/\(id.uuidString)") }
@@ -64,7 +61,6 @@ struct APIClient {
     }
     func getListing(id: UUID) async throws -> ListingResponse { try await get("/listings/\(id.uuidString)") }
     
-    // DELETE est spécial car il ne retourne rien
     func deleteListing(id: UUID) async throws {
         guard let url = URL(string: baseURL + "/listings/\(id.uuidString)") else { return }
         var request = URLRequest(url: url)

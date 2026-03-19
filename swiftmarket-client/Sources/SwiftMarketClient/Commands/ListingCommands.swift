@@ -46,7 +46,7 @@ struct DeleteCommand: AsyncParsableCommand {
     func run() async throws {
         let api = APIClient()
         do {
-            let listing = try await api.getListing(id: id) // Pour avoir le titre avant de supprimer
+            let listing = try await api.getListing(id: id) 
             try await api.deleteListing(id: id)
             print("\nListing \"\(listing.title)\" deleted.")
         } catch { handleAPIError(error); throw ExitCode.failure }

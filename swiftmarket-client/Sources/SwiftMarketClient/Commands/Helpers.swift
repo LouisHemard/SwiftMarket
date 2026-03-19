@@ -1,7 +1,6 @@
 import ArgumentParser
 import Foundation
 
-// On explique à ArgumentParser comment transformer du texte en UUID
 extension UUID: ExpressibleByArgument {
     public init?(argument: String) {
         self.init(uuidString: argument)

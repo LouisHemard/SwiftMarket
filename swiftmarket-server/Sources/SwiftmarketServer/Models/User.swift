@@ -16,7 +16,7 @@ final class User: Model, Content, @unchecked Sendable {
     @Timestamp(key: "created_at", on: .create)
     var createdAt: Date?
 
-    @Children(for: \Listing.$seller) // Corrigé : référence explicite à Listing
+    @Children(for: \Listing.$seller)
     var listings: [Listing]
 
     init() { }
